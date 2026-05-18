@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+      body { font-family: Arial, sans-serif; background: #f4f4f4; }
+      .login-container {
+        width: 300px;
+        margin: 100px auto;
+        padding: 30px;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .login-container h2 { text-align: center; }
+      .login-container input[type=text],
+      .login-container input[type=password] {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0;
+        box-sizing: border-box;
+      }
+      .login-container input[type=submit] {
+        width: 100%;
+        padding: 10px;
+        background: #4285F4;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      .login-container input[type=submit]:hover {
+        background: #357ae8;
+      }
+      .error { color: red; text-align: center; }
+    </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('login') }}">
+      <label for="username">Username</label><br>
+      <input type="text" id="username" name="username" required><br>
+      <label for="password">Password</label><br>
+      <input type="password" id="password" name="password" required><br><br>
+      <input type="submit" value="Login">
+    </form>
+  </div>
+</body>
+</html>
